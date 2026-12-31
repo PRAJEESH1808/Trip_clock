@@ -1,0 +1,238 @@
+.countdown-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("/doomsday_image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  overflow: hidden;
+}
+
+.dark-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.65)
+  );
+  pointer-events: none;
+}
+
+.countdown-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1100px;
+  padding: 20px;
+
+  text-align: center;
+  transform: translateY(12vh);
+}
+
+.countdown-title {
+  font-size: clamp(22px, 3.5vw, 42px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  line-height: 1.3;
+
+  color: #ffffff;
+
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  }
+
+  to {
+    text-shadow:
+      0 0 15px rgba(255, 255, 255, 0.95),
+      0 0 30px rgba(144, 255, 144, 0.65);
+  }
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(3px, 0.8vw, 12px);
+  width: 100%;
+}
+
+.timer-group {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(3px, 0.8vw, 12px);
+}
+
+.timer-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(42px, 8vw, 95px);
+}
+
+.timer-number {
+  font-size: clamp(26px, 5vw, 58px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.55);
+}
+
+.timer-label {
+  margin-top: 8px;
+  font-size: clamp(8px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.timer-colon {
+  font-size: clamp(26px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.countdown-date {
+  margin-top: 28px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #d8e8d5;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .countdown-container {
+    background-position: 55% center;
+  }
+
+  .countdown-content {
+    transform: translateY(15vh);
+    padding: 15px;
+  }
+
+  .countdown-title {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .timer-unit {
+    min-width: 48px;
+  }
+
+  .timer-number,
+  .timer-colon {
+    font-size: 32px;
+  }
+
+  .timer-label {
+    font-size: 9px;
+  }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 480px) {
+  .countdown-container {
+    background-position: 57% center;
+  }
+
+  .dark-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.5),
+      rgba(0, 0, 0, 0.8)
+    );
+  }
+
+  .countdown-content {
+    padding: 10px;
+    transform: translateY(18vh);
+  }
+
+  .countdown-title {
+    font-size: clamp(18px, 5.5vw, 24px);
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+    line-height: 1.4;
+  }
+
+  .countdown-timer {
+    gap: 3px;
+  }
+
+  .timer-group {
+    gap: 3px;
+  }
+
+  .timer-unit {
+    min-width: 0;
+    width: 48px;
+  }
+
+  .timer-number {
+    font-size: clamp(23px, 6vw, 30px);
+    letter-spacing: 0;
+  }
+
+  .timer-colon {
+    font-size: clamp(23px, 6vw, 30px);
+  }
+
+  .timer-label {
+    font-size: 7px;
+    letter-spacing: 0;
+    margin-top: 7px;
+  }
+
+  .countdown-date {
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 360px) {
+  .countdown-title {
+    font-size: 17px;
+  }
+
+  .timer-unit {
+    width: 42px;
+  }
+
+  .timer-number,
+  .timer-colon {
+    font-size: 22px;
+  }
+
+  .timer-label {
+    font-size: 6px;
+  }
+
+  .countdown-timer,
+  .timer-group {
+    gap: 2px;
+  }
+}
